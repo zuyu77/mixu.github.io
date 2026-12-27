@@ -423,6 +423,35 @@ html.reduce-motion #messages{scroll-behavior:auto}
 @media (prefers-reduced-motion: reduce){.tour-hole,.tour-card{transition:none}}
 :root[data-motion="off"] .tour-hole,:root[data-motion="off"] .tour-card{transition:none}
 
+/* ---------- 回饋小視窗 ---------- */
+.fb-modal{position:fixed;inset:0;z-index:91;background:rgba(8,14,20,.55);display:grid;place-items:center;padding:16px}
+.fb-modal[hidden]{display:none}
+.fb-box{width:min(420px,100%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:10px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.fb-head{display:flex;align-items:center;gap:10px}
+.fb-head b{flex:1;font-size:17px}
+.fb-img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--sky)}
+.fb-x{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 6px}
+.fb-desc{margin:0;line-height:1.6;font-size:14.5px}
+.fb-cats{display:flex;flex-wrap:wrap;gap:6px}
+.fb-cats[hidden],.fb-off[hidden],.fb-note[hidden]{display:none}
+.fb-cat{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer}
+.fb-cat[aria-pressed="true"]{background:var(--sky);border-color:var(--sky-strong);font-weight:800}
+.fb-off{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer}
+.fb-off input{width:16px;height:16px;accent-color:var(--coral);margin:0}
+.fb-privacy{margin:0;font-size:12px;color:var(--muted)}
+.fb-box .fb-btns{justify-content:flex-end}
+
+/* ---------- 回饋卡片 ---------- */
+.fb-card{margin-top:8px;background:var(--card);border:1px dashed var(--chat-line);border-radius:14px;padding:10px 12px;display:grid;gap:8px;max-width:460px}
+.fb-ask,.fb-done{margin:0;font-size:13.5px;line-height:1.6}
+.fb-done{color:var(--muted)}
+.fb-note{font:inherit;font-size:13.5px;width:100%;box-sizing:border-box;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--bg);color:var(--ink)}
+.fb-btns{display:flex;gap:8px}
+.fb-btns button{font:inherit;font-weight:800;font-size:13px;border-radius:999px;padding:7px 14px;cursor:pointer}
+.fb-yes{background:var(--coral);color:#3b140c;border:0}
+.fb-no{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.fb-btns button:disabled{opacity:.6;cursor:default}
+
 /* ---------- 挑選語音 ---------- */
 .voice-row{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:10px}
 .voice-row select{width:100%;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
@@ -458,8 +487,11 @@ html.reduce-motion #messages{scroll-behavior:auto}
   .hero2{padding-top:26px}
   .bgm-pop{position:fixed;top:64px;left:12px;right:12px;width:auto}
 }
-@media (max-width:430px){#motionBtn{display:none}}
+@media (max-width:430px){#motionBtn{display:none}.pills{gap:4px}.pill{padding:7px 8px}.pill.set{padding:7px 9px;font-size:13px}
+  .brand{gap:7px}.brand .logo{width:34px;height:34px;border-radius:10px}.brand b{font-size:18px}}
+@media (max-width:380px){.brand b{display:none}} /* 很窄的手機：只留 Logo 圖示，按鈕才不會蓋到 */
 @media (max-width:1120px){.brand .sep,.brand .tag{display:none}}
+@media (max-width:940px){.pill .lb{display:none}.pill{padding:9px 11px}} /* 平板寬度：按鈕只留圖示（「設定」字樣保留），避免擠成兩行 */
 @media (max-width:560px){
   .c-stage{grid-template-columns:minmax(0,1fr);gap:14px}
   .c-stage{grid-template-columns:84px minmax(0,1fr);gap:14px;margin:12px 0 2px;align-items:center}
@@ -505,6 +537,7 @@ html.reduce-motion #messages{scroll-behavior:auto}
         <p class="note">小啵說話時，音樂會自動變小聲；按麥克風說話時會先暫停，說完自動接著播。</p>
       </div>
     </span>
+    <button class="pill" id="fbBtn" type="button" aria-label="回饋"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="lb">回饋</span></button>
     <a class="pill line" id="lineBot" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.6-4.6A8 8 0 1 1 21 12z"/></svg><span class="lb">LINE Bot</span></a>
     <button class="pill set" id="settingsBtn" type="button" aria-label="設定" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/><circle cx="12" cy="12" r="3"/></svg><span class="lb-keep">設定</span></button>
   </nav>
@@ -571,6 +604,7 @@ html.reduce-motion #messages{scroll-behavior:auto}
   <section class="panel" id="panel" hidden>
     <label class="switch"><span>🔊 自動朗讀小啵的回覆</span><input type="checkbox" id="optAutoRead"></label>
     <label class="switch"><span>🎤 語音輸入後自動送出</span><input type="checkbox" id="optAutoSend"></label>
+    <label class="switch"><span>💬 答不出來時詢問是否回饋</span><input type="checkbox" id="optAskFb"></label>
     <div class="note">🗣️ 小啵的聲音由 Gemini AI 即時產生，第一次開口要等幾秒；連不上時會暫時用瀏覽器的聲音。</div>
     <div class="slider"><span>語速</span><input type="range" id="optRate" min="0.7" max="1.4" step="0.05" aria-label="語速"><span class="val" id="rateVal"></span></div>
     <div class="actions">
@@ -620,6 +654,22 @@ html.reduce-motion #messages{scroll-behavior:auto}
       <button class="btn-soft" id="showQrBtn" type="button" hidden>🔳 顯示 QR Code</button>
     </div>
   </section>
+  <div class="fb-modal" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbTitle" hidden>
+    <div class="fb-box">
+      <div class="fb-head"><img class="fb-img" id="fbImg" alt=""><b id="fbTitle"></b><button class="fb-x" id="fbClose" type="button" aria-label="關閉">✕</button></div>
+      <p class="fb-desc" id="fbDesc"></p>
+      <div class="fb-cats" id="fbCats" role="radiogroup" aria-label="回饋類型">
+        <button type="button" class="fb-cat" data-type="idea" aria-pressed="true">💡 建議</button>
+        <button type="button" class="fb-cat" data-type="bug" aria-pressed="false">🐞 問題回報</button>
+        <button type="button" class="fb-cat" data-type="like" aria-pressed="false">💖 喜歡的地方</button>
+        <button type="button" class="fb-cat" data-type="other" aria-pressed="false">💬 其他</button>
+      </div>
+      <textarea class="fb-note" id="fbNote" rows="3" maxlength="500"></textarea>
+      <label class="fb-off" id="fbOffRow"><input type="checkbox" id="fbOff"> 不要再詢問我</label>
+      <p class="fb-privacy">內容會匿名儲存，請勿輸入姓名、電話等個人資料。</p>
+      <div class="fb-btns"><button class="fb-no" id="fbNo" type="button">不用了</button><button class="fb-yes" id="fbYes" type="button">送出</button></div>
+    </div>
+  </div>
   <div class="tour" id="tour" hidden>
     <div class="tour-hole" id="tourHole"></div>
     <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
@@ -709,7 +759,7 @@ html.reduce-motion #messages{scroll-behavior:auto}
 
 <script>
   // ★ 部署 Apps Script 後，把「網頁應用程式」的 /exec 網址貼在這裡 ★
-  const API_URL_CONFIG = 'https://script.google.com/macros/s/AKfycbxam5jAhBiX50sX-L5w2rUe789Y8C-g3Vh9p4CAtjgLQw4XG8Zt9GeL6f4aGH8lXFji/exec';
+  const API_URL_CONFIG = 'https://script.google.com/macros/s/AKfycbwxvNvUANxgFdEbTlMVaH7H-bDrWkEnrkGFIIenxD4-DdBNXTsUB1jzoJlAibSm3mbt/exec';
   const EXEC_URL_PATTERN = /^https:\/\/script\.google\.com\/.+\/exec$/;
   // ★ LINE 官方帳號：貼上「加入好友網址」(https://lin.ee/xxxx) 或「基本 ID」(@xxxxxxx)。
   //   留空的話，頁面上不會出現任何 LINE 按鈕。
@@ -780,7 +830,7 @@ html.reduce-motion #messages{scroll-behavior:auto}
   }
 
   // ---------- 設定 (存在 localStorage，失敗也不影響使用) ----------
-  const DEFAULTS = { autoRead: false, autoSend: true, rate: 1.0, theme: 'auto', motion: 'auto', bgmOn: true, bgmVol: 0.35, voiceURI: '', voiceEngine: 'ai', aiVoice: 'Laomedeia' };
+  const DEFAULTS = { autoRead: false, autoSend: true, rate: 1.0, theme: 'auto', motion: 'auto', bgmOn: true, bgmVol: 0.35, voiceURI: '', voiceEngine: 'ai', aiVoice: 'Laomedeia', askFeedback: true };
   const VOICE_PITCH = 1.15; // 小啵的音調固定，不開放調整
   const settings = Object.assign({}, DEFAULTS, loadSettings());
   function loadSettings() {
@@ -1598,6 +1648,80 @@ html.reduce-motion #messages{scroll-behavior:auto}
   // =====================================================
   //  送出訊息
   // =====================================================
+  // ---------- 回饋小視窗：①小啵答不出來時詢問是否分享 ②右上角「回饋」按鈕（都是使用者同意或主動送出才會存） ----------
+  const fbModal = $('fbModal');
+  let fbCtx = null; // { mode: 'ask' | 'general', type, question, reply }
+  function fbType() { const b = $('fbCats').querySelector('[aria-pressed="true"]'); return b ? b.dataset.type : 'other'; }
+  function openFb(ctx) {
+    fbCtx = ctx;
+    const ask = ctx.mode === 'ask';
+    $('fbImg').src = COUNTER_SRC;
+    $('fbTitle').textContent = ask ? '小啵答不出這題 😢' : '給 MIX U 的回饋';
+    $('fbDesc').textContent = ask ? '願意把這段對話匿名分享給 MIX U 團隊，幫小啵補充知識嗎？' : '有什麼建議、遇到的問題，或喜歡的地方，都可以告訴我們！';
+    $('fbCats').hidden = ask;
+    $('fbNote').hidden = ask; // 答不出來時只詢問是否分享，不需要填內容
+    document.querySelector('.fb-privacy').textContent = ask ? '只會匿名儲存你剛剛的問題和小啵的回覆。' : '內容會匿名儲存，請勿輸入姓名、電話等個人資料。';
+    $('fbOffRow').hidden = !ask;
+    $('fbOff').checked = false;
+    $('fbNote').value = '';
+    $('fbNote').placeholder = ask ? '（選填）想補充什麼？例如你希望小啵推薦什麼……' : '想說的話寫在這裡……';
+    $('fbNo').textContent = ask ? '不用了' : '取消';
+    $('fbYes').textContent = ask ? '願意分享' : '送出';
+    $('fbYes').disabled = $('fbNo').disabled = false;
+    fbModal.hidden = false;
+    setTimeout(() => (ask ? $('fbYes') : $('fbNote')).focus(), 50);
+  }
+  function closeFb(declined) {
+    if (fbCtx && fbCtx.mode === 'ask' && $('fbOff').checked) {
+      settings.askFeedback = false; saveSettings(); syncPanel();
+      toast('之後答不出來時不會再詢問；可以在 ⚙️ 設定重新開啟');
+    } else if (declined && fbCtx && fbCtx.mode === 'ask') {
+      toast('好的，這段對話不會被保存 🫧');
+    }
+    fbModal.hidden = true; fbCtx = null;
+    inputEl.focus({ preventScroll: true });
+  }
+  async function sendFb() {
+    const ctx = fbCtx; if (!ctx) return;
+    const ask = ctx.mode === 'ask';
+    const note = ask ? '' : $('fbNote').value.trim();
+    if (!ask && !note) { toast('請先寫下回饋內容'); $('fbNote').focus(); return; }
+    if (!getApiUrl()) { toast('還沒設定後端網址，回饋沒辦法送出'); return; }
+    $('fbYes').disabled = $('fbNo').disabled = true; $('fbYes').textContent = '傳送中…';
+    let ok = false;
+    try {
+      const res = await fetch(getApiUrl(), {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ channel: 'feedback', consent: true, sessionId: getSessionId(),
+                               type: ask ? ctx.type : fbType(), question: ask ? ctx.question : '', reply: ask ? ctx.reply : '', note: note })
+      });
+      const data = JSON.parse(await res.text());
+      ok = !!(data && data.ok);
+    } catch (e) { ok = false; }
+    if (ok) {
+      if (ask && $('fbOff').checked) { settings.askFeedback = false; saveSettings(); syncPanel(); }
+      fbModal.hidden = true; fbCtx = null;
+      toast(ask ? '謝謝你！小啵記下來了，會請團隊幫我補充 💖' : '謝謝你的回饋！MIX U 團隊收到了 💖');
+    } else {
+      $('fbYes').disabled = $('fbNo').disabled = false; $('fbYes').textContent = '再試一次';
+      toast('回饋沒有送出，可能是後端還沒部署新版本');
+    }
+  }
+  $('fbCats').addEventListener('click', e => {
+    const b = e.target.closest('.fb-cat'); if (!b) return;
+    $('fbCats').querySelectorAll('.fb-cat').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
+  $('fbYes').addEventListener('click', sendFb);
+  $('fbNo').addEventListener('click', () => closeFb(true));
+  $('fbClose').addEventListener('click', () => closeFb(true));
+  fbModal.addEventListener('click', e => { if (e.target === fbModal) closeFb(true); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !fbModal.hidden) closeFb(true); });
+  $('fbBtn').addEventListener('click', () => openFb({ mode: 'general' }));
+  function addFeedbackCard(botRow, type, question, reply) {
+    if (!settings.askFeedback) return; // 使用者選了「不要再詢問我」
+    setTimeout(() => openFb({ mode: 'ask', type: type, question: question, reply: reply }), 600);
+  }
+
   async function send(text) {
     text = (text || '').trim();
     if (!text || sending) return;
@@ -1635,6 +1759,7 @@ html.reduce-motion #messages{scroll-behavior:auto}
 
     typing.remove();
     const botRow = addMessage('bot', reply, true, r.pick);
+    if (r.unanswered) addFeedbackCard(botRow, r.unanswered, text, reply);
     setSending(false);
     if (!failed) burstFromEl(avatarBtn, 4);
     renderChips(FOLLOW_CHIPS);
@@ -1662,7 +1787,7 @@ html.reduce-motion #messages{scroll-behavior:auto}
       let data;
       try { data = JSON.parse(raw); }
       catch (e) { return { reply: '', err: '後端回傳的不是 JSON（可能還沒重新部署新版本，或存取權限不是「所有人」）' }; }
-      if (data && typeof data.reply === 'string' && data.reply) return { reply: data.reply, err: '', pick: data.pick || null };
+      if (data && typeof data.reply === 'string' && data.reply) return { reply: data.reply, err: '', pick: data.pick || null, unanswered: data.unanswered || '' };
       return { reply: '', err: '後端回應的格式不對' };
     } catch (e) {
       console.error(e);
@@ -1704,12 +1829,14 @@ html.reduce-motion #messages{scroll-behavior:auto}
     settingsBtn.setAttribute('aria-expanded', String(open));
   });
   const optAutoRead = $('optAutoRead'), optAutoSend = $('optAutoSend');
+  $('optAskFb').addEventListener('change', e => { settings.askFeedback = e.target.checked; saveSettings(); });
   const optRate = $('optRate');
   function syncPanel() {
     optAutoRead.checked = settings.autoRead;
     const sb = $('speakBtn');
     if (sb) { sb.setAttribute('aria-pressed', String(settings.autoRead)); sb.innerHTML = settings.autoRead ? ICON_SPK_ON : ICON_SPK_OFF; sb.title = settings.autoRead ? '自動朗讀：開' : '自動朗讀：關'; }
     optAutoSend.checked = settings.autoSend;
+    $('optAskFb').checked = settings.askFeedback !== false;
     optRate.value = settings.rate;
     $('rateVal').textContent = Number(settings.rate).toFixed(2) + 'x';
     updateDisplayUI();
